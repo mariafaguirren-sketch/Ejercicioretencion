@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El archivo de Don Aurelio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* Plan: mesa de contador. Papel gris azulado, facturas blancas, tinta marino, un sello rojo/verde que cae sobre cada respuesta. */
+:root{--paper:#e8ecf1;--card:#fbfcfe;--ink:#0f1a33;--muted:#56627b;--line:#c7d0dc;--primary:#16254a;--on-primary:#fff;--stamp:#c4202f;--ok:#0f7a58;--gold:#c98a00;--soft:#dde4ee;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0b1220;--card:#141f36;--ink:#e8eef9;--muted:#94a2bd;--line:#2a3856;--primary:#9db8ff;--on-primary:#0b1220;--stamp:#ff6a75;--ok:#38d6a0;--gold:#f0b840;--soft:#1c2a47;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0b1220;--card:#141f36;--ink:#e8eef9;--muted:#94a2bd;--line:#2a3856;--primary:#9db8ff;--on-primary:#0b1220;--stamp:#ff6a75;--ok:#38d6a0;--gold:#f0b840;--soft:#1c2a47;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.5 'Public Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2.1 0 3.8 1.2 5.6 3.3 1.8-2.1 3.5-3.3 5.6-3.3 3.7 0 5.5 3.9 4 7.3C19.5 16.4 12 21 12 21z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></symbol><symbol id="i-batt" viewBox="0 0 24 24"><path d="M3 7h15a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 18 17H3a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 3 7zm17 3h1.2a.8.8 0 0 1 .8.8v2.4a.8.8 0 0 1-.8.8H20z"/></symbol></svg>
+
+<style>
+.wrap{max-width:780px;margin:0 auto;padding:0 16px 56px}
+h1,h2,h3{font-family:'Big Shoulders Display','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:.95;margin:0;text-wrap:balance}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.btn{border:0;background:var(--primary);color:var(--on-primary);padding:13px 20px;border-radius:10px;font-weight:700;cursor:pointer;min-height:46px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{display:inline-block;font-style:normal;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--ink);margin-left:8px;white-space:nowrap}
+.heart{width:22px;height:22px;fill:var(--stamp)}
+.heart.off{fill:none;stroke:var(--line);stroke-width:1.6}
+.star{width:20px;height:20px;fill:var(--line)}
+.star.on{fill:var(--gold)}
+.sub{color:var(--muted);margin:6px 0 0}
+</style>
+
+<style>
+.home{display:grid;gap:28px;padding:40px 16px 56px;max-width:960px;margin:0 auto;grid-template-columns:1fr}
+@media (min-width:860px){.home{grid-template-columns:1.1fr 1fr;align-items:start;padding-top:64px}}
+.home h1{font-size:clamp(46px,12vw,92px);font-weight:800;letter-spacing:.005em;color:var(--ink)}
+.kicker{font:700 13px/1 'Public Sans',sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--stamp);margin:0 0 14px}
+.home h1 span{color:var(--stamp)}
+.lede{font-size:18px;max-width:44ch;color:var(--muted);margin:16px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0;list-style:none;font-weight:600;font-size:14px}
+.facts li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--stamp);margin-right:8px}
+.inv{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:6px 6px 14px 14px;padding:16px 18px 14px;box-shadow:0 1px 0 var(--line),0 14px 30px -18px rgba(15,26,51,.35);background-image:radial-gradient(circle at 10px 0,var(--paper) 6px,transparent 7px);background-size:20px 12px;background-repeat:repeat-x;padding-top:24px}
+.inv-h{display:flex;justify-content:space-between;align-items:baseline;font:800 22px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.06em;padding-bottom:10px;border-bottom:1.5px dashed var(--line)}
+.inv-h .mono{font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.inv-r{margin:10px 0;display:grid;gap:8px}
+.inv-r div{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:baseline}
+.inv-r dt{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.inv-r dd{margin:0;font-weight:600;line-height:1.35}
+.inv-t{display:grid;gap:4px;border-top:1.5px dashed var(--line);padding-top:10px}
+.inv-t div{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.inv-t .tot{font-weight:700;border-top:1px solid var(--line);margin-top:4px;padding-top:6px;font-size:16px}
+.stamp{position:absolute;right:12px;bottom:74px;transform:rotate(-8deg);border:4px solid currentColor;padding:4px 14px 2px;border-radius:8px;font:800 32px/1 'Big Shoulders Display',sans-serif;letter-spacing:.07em;text-transform:uppercase;background:color-mix(in srgb,var(--card) 72%,transparent);box-shadow:inset 0 0 0 2px var(--card),inset 0 0 0 3px currentColor;animation:slam .5s cubic-bezier(.2,1.5,.4,1) both;pointer-events:none;white-space:nowrap}
+.stamp.ok{color:var(--ok)}
+.stamp.bad{color:var(--stamp)}
+@keyframes slam{0%{transform:rotate(-8deg) scale(2.6);opacity:0}55%{opacity:1}100%{transform:rotate(-8deg) scale(1);opacity:.96}}
+.setup{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px}
+.setup h2{font-size:30px}
+.seg2{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:10px;padding:4px;gap:4px}
+.seg2 button{border:0;background:transparent;padding:10px;border-radius:8px;font-weight:700;cursor:pointer;color:var(--muted)}
+.setup[data-mode="solo"] .seg2 [data-v="solo"],.setup[data-mode="team"] .seg2 [data-v="team"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.setup label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+.setup input{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:11px 12px;width:100%}
+.setup .team-only{display:none}
+.setup[data-mode="team"] .team-only{display:grid}
+.setup[data-mode="team"] .solo-only{display:none}
+.msg{color:var(--stamp);font-weight:600;min-height:1.4em;margin:0;font-size:14px}
+.small{font-size:13px;color:var(--muted);margin:0}
+.cardx.inv{background-color:var(--card)}
+</style>
+<main id="app">
+<section class="home" id="home">
+  <div>
+    <p class="kicker">Escape room contable</p>
+    <h1>El archivo<br><span>de Don Aurelio</span></h1>
+    <p class="lede">Son las 22:00. La inspección llega a las 8:00 y la puerta del archivo acaba de cerrarse con ustedes dentro. Siete habitaciones, siete llaves y una palabra que abre la salida. Para escapar no hace falta memorizar porcentajes, sino entender cómo viaja una retención por los libros contables.</p>
+    <ul class="facts"><li>7 habitaciones</li><li>Tablas siempre abiertas</li><li>Sin tiempo límite</li></ul>
+    <section class="night" style="margin-top:26px;max-width:480px"><p class="type k">Sobre el escritorio, una nota</p><p class="type">«Si lees esto, la puerta ya se cerró. Perdón. Dejé siete cerraduras y cada una se abre cuando entienden cómo se mueve el dinero. Mañana llega la Inspectora Vega y los libros de esta empresa deben estar en orden. Empiecen por la escalera del sótano.»</p><p class="type" style="margin:0">— Don Aurelio</p></section>
+  </div>
+  <form class="setup" id="setup" data-mode="solo" novalidate>
+    <h2>Entra al archivo</h2>
+    <div class="seg2" role="group" aria-label="Modo de juego"><button type="button" data-act="mode" data-v="solo">Jugar solo</button><button type="button" data-act="mode" data-v="team">En equipos</button></div>
+    <label class="solo-only" for="n0">Tu nombre<input id="n0" autocomplete="off" placeholder="Ej. Camila Aguirre"></label>
+    <label class="team-only" for="t1">Equipo 1<input id="t1" autocomplete="off" placeholder="Nombre del equipo"></label>
+    <label class="team-only" for="t2">Equipo 2<input id="t2" autocomplete="off" placeholder="Nombre del equipo"></label>
+    <label class="team-only" for="t3">Equipo 3 (opcional)<input id="t3" autocomplete="off"></label>
+    <label class="team-only" for="t4">Equipo 4 (opcional)<input id="t4" autocomplete="off"></label>
+    <p class="msg" id="msg" role="alert"></p>
+    <button class="btn" type="submit">Entrar al archivo</button>
+    <p class="small">Al final recibirás una tarjeta de resultados: tómale una captura de pantalla y súbela a la plataforma. En equipos, los turnos rotan en cada cerradura y las pilas se comparten.</p>
+  </form>
+</section>
+</main>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1.5px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.logo{border:0;background:none;cursor:pointer;font:800 24px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--ink);padding:4px 0}
+.pls{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pl{display:flex;gap:8px;align-items:baseline;padding:4px 10px;border-radius:99px;background:var(--soft);font-size:14px}
+.pl.on{background:var(--primary);color:var(--on-primary)}
+.pl b{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+.pl i{font-style:normal;font-size:12px;font-weight:700;color:var(--gold)}
+.pl.on i{color:inherit}
+.scr{padding-top:24px}
+.scr h2{font-size:clamp(36px,8vw,52px)}
+.lvs{display:grid;gap:12px;margin-top:20px}
+.lv{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.lv-n{font:800 46px/1 'Big Shoulders Display',sans-serif;color:var(--stamp);text-align:center}
+.lv h3{font-size:26px}
+.lv p{margin:2px 0 6px;color:var(--muted);font-size:14px}
+.lv-m{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.stars{display:flex;gap:2px}
+@media (max-width:520px){.lv{grid-template-columns:40px 1fr}.lv .btn{grid-column:1 / -1}.lv-n{font-size:36px}}
+.ladder{display:grid;gap:8px;margin-top:20px}
+.lad{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 16px}
+.lad b{font:800 44px/1 'Big Shoulders Display',sans-serif;color:var(--stamp)}
+.lad span{font-weight:600}
+.three{display:grid;gap:12px;margin-top:20px}
+.q3{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:44px 1fr;gap:14px}
+.q3 b.n{font:800 44px/1 'Big Shoulders Display',sans-serif;color:var(--stamp)}
+.q3 h3{font-size:24px;margin-bottom:4px}
+.q3 p{margin:0;color:var(--muted)}
+details.ref{background:var(--card);border:1.5px solid var(--line);border-radius:14px;margin-top:14px;padding:0 16px}
+details.ref summary{cursor:pointer;font-weight:700;padding:14px 0}
+.tw{overflow-x:auto;padding-bottom:14px}
+table.t{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+.t th,.t td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.t th{background:var(--soft);font-weight:700}
+.note{font-size:13px;color:var(--muted);margin:0 0 14px}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.hearts{display:flex;gap:4px}
+.turn{font-size:14px;color:var(--muted)}
+.turn b{color:var(--ink)}
+.prog{display:flex;gap:4px;margin-bottom:16px}
+.seg{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.seg.ok{background:var(--ok)}.seg.bad{background:var(--stamp)}.seg.cur{background:var(--primary)}
+.role{background:var(--primary);color:var(--on-primary);border-radius:8px;padding:8px 12px;font-weight:600;font-size:14px;margin-bottom:10px}
+.pr{font-size:19px;font-weight:700;line-height:1.35;margin:18px 0 14px;text-wrap:balance}
+.cardx{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:26px 20px 70px;min-height:200px}
+.cardx .lab{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin-bottom:8px}
+.cardx .big{font-size:22px;font-weight:600;line-height:1.35;text-wrap:balance}
+.cardx .stamp{bottom:16px}
+.opts{display:grid;gap:10px}
+.opts.pct{grid-template-columns:repeat(3,1fr)}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;font-weight:700;cursor:pointer;text-align:left;min-height:52px}
+.pct .opt,.tf .opt{text-align:center;font:800 34px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:14px 8px}
+.pct .opt.long{font-size:22px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.opt.bad{border-color:var(--stamp);background:color-mix(in srgb,var(--stamp) 14%,var(--card))}
+.opt.dim{opacity:.55}
+.calc{display:grid;gap:10px}
+.calc label{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center;font-weight:600}
+.calc input{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:11px 12px;text-align:right;font-family:'IBM Plex Mono',monospace;width:100%}
+.calc input.ok{border-color:var(--ok)}.calc input.bad{border-color:var(--stamp)}
+.hint{margin-top:12px;padding:10px 14px;border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card));border-radius:0 8px 8px 0;font-size:15px}
+.fb{margin-top:16px;border-radius:14px;padding:16px 18px;border:1.5px solid var(--line);background:var(--card)}
+.fb.ok{border-color:var(--ok)}.fb.bad{border-color:var(--stamp)}
+.fb h3{font-size:28px;margin-bottom:6px}
+.fb.ok h3{color:var(--ok)}.fb.bad h3{color:var(--stamp)}
+.fb p{margin:4px 0 0}
+.fb .pts{font-family:'IBM Plex Mono',monospace;font-weight:600}
+.endx{text-align:center}
+.endx .stars{justify-content:center;gap:6px;margin:16px 0}
+.endx .star{width:48px;height:48px}
+.lb{display:grid;gap:8px;margin:20px auto 0;max-width:460px;text-align:left}
+.lb div{display:flex;justify-content:space-between;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600}
+.lb div:first-child{border-color:var(--gold)}
+.rank{font:800 clamp(40px,10vw,64px)/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:var(--stamp);margin-top:6px}
+.copybox{width:100%;max-width:460px;margin:12px auto 0;display:block;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-family:'IBM Plex Mono',monospace;font-size:13px;resize:none}
+.center{justify-content:center}
+@media (max-width:480px){.opts.pct{grid-template-columns:repeat(2,1fr)}.calc label{grid-template-columns:1fr}.stamp{font-size:26px;right:8px}}
+.type{font-family:'Special Elite','Courier New',monospace;line-height:1.55}
+.night{background:#0d1630;color:#eef1f8;border:1.5px solid #243055;border-radius:16px;padding:22px 22px 24px;background-image:radial-gradient(ellipse 70% 60% at 12% 0,rgba(255,190,80,.26),transparent 65%)}
+.night h2{color:#fff;margin:2px 0 12px}
+.night .type{margin:0 0 10px;color:#d9e0f1}
+.night .k{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#ffc457}
+.night .obj{color:#fff}
+.night .btn{background:#ffc457;color:#1a1200}
+.night .btn.ghost{background:transparent;color:#eef1f8;border:1.5px solid #3a4772}
+.night .btn.ghost:hover{border-color:#eef1f8}
+.night .lb div{background:#16213f;border-color:#2c3a66;color:#eef1f8}
+.night .lb div:first-child{border-color:#ffc457}
+.night .star{fill:#33406a}
+.night .star.on{fill:#ffc457}
+.slots{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.slots.center{justify-content:center}
+.slot{width:44px;height:56px;border:2px solid #3a4772;border-radius:8px;display:grid;place-items:center;font:800 34px/1 'Big Shoulders Display',sans-serif;color:#5a6890}
+.slot.on{border-color:#ffc457;background:rgba(255,196,87,.14);color:#ffc457}
+.slot.big{width:60px;height:72px;font-size:46px}
+.keyfound{display:flex;gap:14px;align-items:center;justify-content:center;margin:12px 0;text-align:left;flex-wrap:wrap}
+.batt{width:32px;height:22px;fill:var(--gold)}
+.batt.off{fill:none;stroke:var(--line);stroke-width:1.6}
+.h2s{font-size:clamp(28px,6vw,40px);margin-top:34px}
+.lead{margin:0 0 10px;color:var(--muted);font-size:15px}
+.deliver{margin:22px 0 12px;padding:12px 16px;border-left:5px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card));border-radius:0 10px 10px 0;font-weight:600}
+.cert{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:22px 20px 84px}
+.cert-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:10px;flex-wrap:wrap}
+.cert-h h2{font-size:clamp(30px,7vw,42px)}
+.cert-h .mono{font-size:13px;color:var(--muted)}
+.cert-r{display:grid;gap:6px;margin:0}
+.cert-r div{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:baseline}
+.cert-r dt{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.cert-r dd{margin:0;font-weight:600}
+.cert .slot{width:34px;height:44px;font-size:26px;border-color:var(--line);color:var(--line);background:none}
+.cert .slot.on{border-color:var(--gold);color:var(--gold);background:none}
+.cert .stamp{bottom:18px;right:14px}
+.lb.inl{margin:12px 0 0;max-width:none}
+.ledger{margin-top:14px;display:grid;gap:6px}
+.lg{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.lg span{font-weight:600}
+.asi{display:grid;gap:8px}
+.arow{display:grid;grid-template-columns:1fr 1.35fr 96px;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.arow.ok{border-color:var(--ok)}
+.arow.bad{border-color:var(--stamp)}
+.al{display:grid;gap:2px;font-size:14px}
+.al b{font-size:16px}
+.arow select{border:1.5px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 8px;width:100%;min-width:0}
+@media (max-width:560px){.arow{grid-template-columns:1fr 96px}.arow .al{grid-column:1 / -1}}
+table.t.je{table-layout:fixed;width:100%;min-width:0}.t.je th:nth-child(n+2),.t.je td.n{width:84px}.t.je td,.t.je th{font-size:13px;padding:8px 6px;overflow-wrap:anywhere}
+.t.je td.n{text-align:right;white-space:nowrap}
+.t.je td.ind{padding-left:26px}
+.t.je tr.tt td{font-weight:700;border-top:2px solid var(--ink)}
+.sol{margin:12px 0 4px;font-weight:700}
+.bk{font-size:22px;margin:14px 0 6px}
+</style>
+
+<script id="engine">
+(function(root){
+'use strict';
+var IVA=0.15;
+function r2(x){return Math.round(x*100+1e-6)/100;}
+function fmt(n){var p=(Math.round(n*100)/100).toFixed(2).split('.');return p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+p[1];}
+function money(n){return '$'+fmt(n);}
+function pick(a,n){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return n==null?b:b.slice(0,n);}
+
+var BUYERS={
+ esp:{short:'Un contribuyente especial',row:'Contribuyente especial',chip:'Contribuyente especial'},
+ agente:{short:'Un agente de retención (no especial)',row:'Agente de retención (no especial)',chip:'Agente de retención'},
+ nosoc:{short:'Una sociedad no calificada como agente',row:'Sociedad o persona natural NO calificada como agente',chip:'Sociedad no agente de IVA'},
+ final:{short:'Un consumidor final',row:'Consumidor final',chip:'Consumidor final'}
+};
+var SELLER_ROW={popular:'Negocio popular RIMPE',emprendedor:'Emprendedor RIMPE',natural:'Persona natural',sociedad:'Sociedad',especial:'Contribuyente especial'};
+var IR_COL={bienes:'Bienes',mano:'Servicios con predominio de mano de obra',profesional:'Servicios con predominio del intelecto / honorarios',publicidad:'Otros (publicidad)',arriendo:'Otros (arriendo de inmuebles)'};
+var CONCEPT_TXT={bienes:'venta de bienes',mano:'servicio con predominio de mano de obra',profesional:'servicio profesional con título u honorarios',publicidad:'publicidad',arriendo:'arriendo de inmuebles'};
+
+function isNatural(s){return s.t==='natural'||(s.t==='especial'&&s.f==='natural');}
+function sellerChip(s){if(s.t==='especial')return 'Contribuyente especial · '+(s.f==='natural'?'persona natural':'sociedad');return SELLER_ROW[s.t];}
+function sellerText(s){if(s.t==='popular')return 'negocio popular RIMPE';if(s.t==='emprendedor')return 'emprendedor RIMPE';if(s.t==='natural')return 'persona natural';if(s.t==='sociedad')return 'sociedad';return 'contribuyente especial ('+(s.f==='natural'?'persona natural':'sociedad')+')';}
+
+/* Tabla 2: IR. Depende de quién vende y qué vende; el comprador solo importa si es consumidor final. */
+function irPct(b,s,c){
+ if(b==='final')return 0;
+ if(s.t==='popular')return 0;
+ if(s.t==='emprendedor')return 1;
+ if(c==='bienes')return 2;
+ if(c==='mano'||c==='publicidad')return 3;
+ if(c==='arriendo')return 10;
+ if(c==='profesional')return isNatural(s)?10:5;
+ throw new Error('concepto desconocido '+c);
+}
+/* Tabla 1: IVA. Se aplica sobre el valor del IVA. 0 = no retiene. */
+function ivaPct(b,s,c,pago){
+ if(b==='final'||b==='nosoc')return 0;
+ if(s.t==='popular')return 0;
+ if(s.t==='emprendedor'){if(pago==='transferencia')return 0;return c==='bienes'?30:70;}
+ if(s.t==='especial'){if(b!=='esp')return 0;return c==='bienes'?10:20;}
+ if(s.t==='natural'&&c==='profesional')return 100;
+ return c==='bienes'?30:70;
+}
+function compute(sc){
+ var iva=sc.s.t==='popular'?0:r2(sc.base*IVA);
+ var irP=irPct(sc.b,sc.s,sc.c),ivP=ivaPct(sc.b,sc.s,sc.c,sc.pago);
+ var ir=r2(sc.base*irP/100),ivr=r2(iva*ivP/100);
+ return {base:sc.base,iva:iva,total:r2(sc.base+iva),irP:irP,ivP:ivP,ir:ir,ivr:ivr,neto:r2(sc.base+iva-ir-ivr)};
+}
+function whyIR(sc){
+ var p=irPct(sc.b,sc.s,sc.c);
+ if(sc.b==='final')return 'Un consumidor final no es agente de retención: no retiene Impuesto a la Renta.';
+ if(sc.s.t==='popular')return 'Negocio popular RIMPE: la retención de IR es 0%.';
+ if(sc.s.t==='emprendedor')return 'Emprendedor RIMPE: siempre se retiene 1% de IR, venda lo que venda.';
+ var extra=sc.c==='profesional'?(isNatural(sc.s)?' Una persona natural con servicios del intelecto u honorarios va al 10%.':' Una sociedad con servicio profesional con título va al 5%.'):'';
+ return 'El IR depende de quién vende y qué vende, no del comprador. Vendedor: '+sellerText(sc.s)+'. Concepto: '+CONCEPT_TXT[sc.c]+'. Resultado: '+p+'% sobre la base, antes de IVA.'+extra;
+}
+function hintIR(sc){
+ if(sc.b==='final')return 'Primero pregúntate si el comprador es agente de retención.';
+ if(sc.s.t==='popular'||sc.s.t==='emprendedor')return 'En la Tabla 2 mira la fila «'+SELLER_ROW[sc.s.t]+'»: todas sus columnas dan el mismo porcentaje.';
+ return 'En la Tabla 2 busca la fila «'+SELLER_ROW[sc.s.t]+'» y la columna «'+IR_COL[sc.c]+'».';
+}
+function whyIVA(sc){
+ var b=sc.b,s=sc.s,c=sc.c,p=ivaPct(b,s,c,sc.pago),t='';
+ if(b==='final')return 'Un consumidor final no es agente de retención: no retiene IVA.';
+ if(b==='nosoc')return 'Una sociedad no calificada como agente no retiene IVA. Sí retiene IR, porque es sociedad.';
+ if(s.t==='popular')return 'Un negocio popular RIMPE no cobra IVA: no hay IVA que retener.';
+ if(s.t==='emprendedor'){
+  if(sc.pago==='transferencia')return 'Emprendedor RIMPE pagado por medio electrónico: no se retiene IVA.';
+  return 'Emprendedor RIMPE pagado en efectivo: sí se retiene, '+p+'% del IVA ('+(c==='bienes'?'bienes':'servicios')+').';
+ }
+ if(s.t==='especial'){
+  if(b==='agente')return 'Un agente que no es especial no retiene IVA a un proveedor contribuyente especial.';
+  return 'Entre contribuyentes especiales se retiene 10% del IVA en bienes y 20% en servicios: aquí '+p+'%.';
+ }
+ if(s.t==='natural'&&c==='profesional')t='Honorarios con título de una persona natural: se retiene el 100% del IVA.';
+ else t=BUYERS[b].short+' que compra a '+(s.t==='natural'?'una persona natural':'una sociedad')+' retiene '+p+'% del IVA ('+(c==='bienes'?'bienes':'servicios')+').';
+ return t+' El porcentaje se aplica al valor del IVA, no a la base.';
+}
+function hintIVA(sc){
+ if(sc.b==='final'||sc.b==='nosoc')return 'Mira primero la fila del comprador en la Tabla 1: ¿es agente de retención o contribuyente especial?';
+ return 'En la Tabla 1 busca la fila «'+BUYERS[sc.b].row+'» y la columna «'+SELLER_ROW[sc.s.t]+'».';
+}
+
+function sc(bn,b,s,c,desc,base,pago,acct){return {bn:bn,b:b,s:s,c:c,desc:desc,base:base,pago:pago||'transferencia',acct:!!acct};}
+function sl(n,t,f){return {n:n,t:t,f:f||'sociedad'};}
+var IVA_SC=[
+ sc('Hotel Cuatro Ríos S.A.','esp',sl('Hierros del Austro S.A.','sociedad'),'bienes','Compra de materiales de ferretería',1500),
+ sc('Hotel Cuatro Ríos S.A.','esp',sl('Limpieza Total Cía. Ltda.','sociedad'),'mano','Servicio de limpieza de habitaciones',700),
+ sc('Distribuidora Cuenca S.A.','agente',sl('Dra. Lucía Paredes','natural'),'profesional','Asesoría legal de una abogada con título',900),
+ sc('Constructora Río Verde S.A.','agente',sl('Marcos Illescas','natural'),'mano','Reparación de tuberías de obra',300),
+ sc('Distribuidora Cuenca S.A.','agente',sl('Telas del Sur S.A.','especial'),'bienes','Rollos de tela',1200),
+ sc('Hotel Cuatro Ríos S.A.','esp',sl('Cartonera Nacional S.A.','especial'),'bienes','Cajas de cartón para empaques',800),
+ sc('Hotel Cuatro Ríos S.A.','esp',sl('Seguridad Austral S.A.','especial'),'mano','Servicio de guardianía',1000),
+ sc('Distribuidora Cuenca S.A.','agente',sl('Panadería Don Luis','emprendedor'),'bienes','Pan para el evento anual',240,'transferencia'),
+ sc('Distribuidora Cuenca S.A.','agente',sl('Taller Mecánico Los Pinos','emprendedor'),'mano','Mantenimiento de vehículos',450,'efectivo'),
+ sc('Distribuidora Cuenca S.A.','agente',sl('Tienda La Esquina','popular'),'bienes','Suministros de limpieza',80),
+ sc('Comercial Tomebamba S.A.','nosoc',sl('Limpieza Total Cía. Ltda.','sociedad'),'mano','Servicio de limpieza de bodega',500),
+ sc('Ana Salcedo','final',sl('Tecnocell S.A.','sociedad'),'bienes','Compra de un teléfono celular',400),
+ sc('Hotel Cuatro Ríos S.A.','esp',sl('Dr. Esteban Vega','natural'),'profesional','Honorarios de un médico ocupacional con título',600),
+ sc('Hotel Cuatro Ríos S.A.','esp',sl('Carlos Mena','natural'),'bienes','Artesanías para decoración',350)
+];
+var CALC_SC=[
+ sc('Constructora Río Verde S.A.','agente',sl('Hierros del Austro S.A.','sociedad'),'bienes','Compra de varillas de hierro',1000,null,true),
+ sc('Hotel Cuatro Ríos S.A.','esp',sl('Limpieza Total Cía. Ltda.','sociedad'),'mano','Servicio de limpieza',800,null,true),
+ sc('Distribuidora Cuenca S.A.','agente',sl('Dra. Lucía Paredes','natural'),'profesional','Asesoría legal con título',1500),
+ sc('Distribuidora Cuenca S.A.','agente',sl('Telas del Sur S.A.','especial'),'mano','Servicio de confección',2000,null,true),
+ sc('Hotel Cuatro Ríos S.A.','esp',sl('Cartonera Nacional S.A.','especial'),'bienes','Cajas de cartón',3000,null,true),
+ sc('Distribuidora Cuenca S.A.','agente',sl('Taller Mecánico Los Pinos','emprendedor'),'mano','Mantenimiento de vehículos',600,'efectivo'),
+ sc('Distribuidora Cuenca S.A.','agente',sl('Publicidad Ñan S.A.','sociedad'),'publicidad','Campaña de publicidad en vallas',2500,null,true),
+ sc('Hotel Cuatro Ríos S.A.','esp',sl('Pérez & Asociados Auditores S.A.','sociedad'),'profesional','Auditoría de estados financieros',3000,null,true)
+];
+var MITOS=[
+ {t:'La retención que hace el comprador es un gasto para el comprador.',v:false,why:'Es una deuda con el SRI: el comprador guarda ese dinero y lo entrega. Se registra en el Haber como pasivo.'},
+ {t:'Mientras no se entrega al SRI, lo retenido es una deuda del comprador.',v:true,why:'Por eso se registra como pasivo, en retenciones por pagar, hasta que se declara y se paga.'},
+ {t:'Al proveedor se le paga el total de la factura menos las retenciones.',v:true,why:'La factura sigue valiendo lo mismo, pero hoy se paga el neto. La diferencia va al SRI.'},
+ {t:'Si vendes con IVA, el IVA que pagas en tus compras es crédito tributario y no gasto.',v:true,why:'Ese IVA se compensa después con el IVA que cobras en tus ventas.'},
+ {t:'Cuando un cliente te retiene, esa retención es un ingreso adicional.',v:false,why:'Es un anticipo de impuestos a tu favor: crédito tributario, un activo. Tu ingreso sigue siendo la venta.'},
+ {t:'Las retenciones que te hacen los clientes se registran en el Debe, como activo.',v:true,why:'Son un derecho a tu favor frente al SRI, así que van al Debe.'},
+ {t:'El comprador debe entregar al proveedor un comprobante de retención.',v:true,why:'Es el respaldo que el proveedor usa para demostrar que ya adelantó impuestos.'},
+ {t:'Conviene llevar la retención de renta y la de IVA en cuentas separadas.',v:true,why:'Se declaran por separado, así que se registran por separado.'},
+ {t:'Pagar las retenciones al SRI se registra con Debe en retenciones por pagar y Haber en Bancos.',v:true,why:'Se cancela la deuda y sale dinero del banco.'},
+ {t:'Si retienes IVA, el IVA de la factura disminuye.',v:false,why:'El IVA de la factura no cambia. Solo cambia cuánto pagas hoy al proveedor y cuánto entregas al SRI.'},
+ {t:'Un agente de retención que no es especial no retiene IVA a un proveedor contribuyente especial.',v:true,why:'Es la excepción clave de la Tabla 1: esa celda dice «No retiene».'},
+ {t:'La retención de IVA se calcula sobre el valor del IVA, no sobre la base.',v:true,why:'La base se usa para la renta. El IVA retenido es un porcentaje del IVA.'},
+ {t:'Un consumidor final retiene a sus proveedores.',v:false,why:'El consumidor final no es agente de retención: no retiene nada.'},
+ {t:'Las retenciones de IVA que te hicieron reducen el IVA que debes pagar al SRI.',v:true,why:'Al liquidar el IVA se restan el crédito tributario por compras y las retenciones recibidas.'}
+];
+
+/* Cuentas y asientos */
+var ACC={bancos:'Bancos',cxc:'Cuentas por cobrar clientes',prov:'Proveedores',credIva:'Crédito tributario IVA (IVA pagado en compras)',ivaVentas:'IVA cobrado en ventas',
+ retIRpag:'Retenciones de IR por pagar (SRI)',retIVApag:'Retenciones de IVA por pagar (SRI)',retIRrec:'Retenciones de IR recibidas (crédito tributario)',retIVArec:'Retenciones de IVA recibidas (crédito tributario)',
+ ingreso:'Ingresos por ventas o servicios',gastoRet:'Gasto por retenciones'};
+var MAIN=['Inventario de materiales','Gasto de limpieza','Gasto de honorarios','Gasto de confección','Inventario de mercadería','Gasto de mantenimiento','Gasto de publicidad','Gasto de auditoría'];
+var PAY=['credito','banco','banco','credito','credito','banco','banco','credito'];
+CALC_SC.forEach(function(s,i){s.main=MAIN[i];s.pay=PAY[i];});
+function R(acc,side,amount,label){return {acc:acc,side:side,amount:amount,label:label};}
+function buyRows(s,mode){
+ var c=compute(s),rows=[],payAcc=s.pay==='banco'?ACC.bancos:ACC.prov,ivr=c.ivr,neto=c.neto;
+ if(mode==='e1'){ivr=r2(c.base*c.ivP/100);neto=r2(c.total-c.ir-ivr);}
+ if(mode==='e4'){return [R(s.main,'D',c.base,'Valor de la compra (base)'),R(ACC.credIva,'D',c.iva,'IVA de la factura'),R(payAcc,'H',c.total,'Total de la factura')];}
+ if(mode==='e2')rows.push(R(s.main,'D',r2(c.base+c.iva),'Compra con IVA incluido'));
+ else{rows.push(R(s.main,'D',c.base,'Valor de la compra (base)'));rows.push(R(ACC.credIva,'D',c.iva,'IVA de la factura'));}
+ if(c.ir>0)rows.push(R(ACC.retIRpag,'H',c.ir,'Retención de IR'));
+ if(ivr>0)rows.push(R(ACC.retIVApag,'H',ivr,'Retención de IVA'));
+ rows.push(R(payAcc,'H',neto,s.pay==='banco'?'Neto pagado por transferencia':'Neto que se debe al proveedor'));
+ return rows;
+}
+function sellRows(s,mode){
+ var c=compute(s),rows=[],cob=s.pay==='banco'?ACC.bancos:ACC.cxc;
+ rows.push(R(cob,'D',c.neto,s.pay==='banco'?'Neto que transfiere el cliente':'Neto que el cliente pagará'));
+ if(mode==='e6')rows.push(R(ACC.gastoRet,'D',r2(c.ir+c.ivr),'Retenciones que hizo el cliente'));
+ else{if(c.ir>0)rows.push(R(ACC.retIRrec,'D',c.ir,'Retención de IR que te hicieron'));if(c.ivr>0)rows.push(R(ACC.retIVArec,'D',c.ivr,'Retención de IVA que te hicieron'));}
+ rows.push(R(ACC.ingreso,'H',c.base,'Venta (base imponible)'));
+ rows.push(R(ACC.ivaVentas,'H',c.iva,'IVA de la factura'));
+ return rows;
+}
+function accList(kind,s){
+ return pick(kind==='buy'?[s.main,ACC.credIva,ACC.retIRpag,ACC.retIVApag,ACC.retIRrec,ACC.retIVArec,ACC.prov,ACC.bancos,ACC.gastoRet]:
+  [ACC.bancos,ACC.cxc,ACC.retIRrec,ACC.retIVArec,ACC.retIRpag,ACC.retIVApag,ACC.ingreso,ACC.ivaVentas,ACC.gastoRet]);
+}
+function opts(vals,ans){
+ var set=[];vals.forEach(function(x){x=r2(x);if(x!==ans&&x>=0&&set.indexOf(x)<0)set.push(x);});
+ [1.1,0.9,1.25,0.8,1.5,2].forEach(function(f){var y=r2(ans*f);if(set.length<3&&y!==ans&&set.indexOf(y)<0)set.push(y);});
+ return pick([ans].concat(set.slice(0,3))).map(function(x){return {v:String(Math.round(x*100)),label:money(x)};});
+}
+function cents(x){return String(Math.round(x*100));}
+
+/* Sala 1: quién retiene y a dónde va el dinero */
+var CONCEPTOS=[
+ {text:'La constructora retiene $100 a un proveedor.',prompt:'Mientras no lo entregue al SRI, ¿de quién es ese dinero?',
+  opts:['Del SRI: la constructora solo lo guarda y lo entrega','De la constructora: es un ingreso suyo','Del proveedor: se lo devolverá el próximo mes','De nadie: queda en suspenso hasta fin de año'],
+  why:'El comprador actúa como recaudador del SRI. Por eso lo retenido no es ingreso ni gasto suyo: es una deuda hasta que lo entrega.',hint:'Piensa en el recorrido: comprador, proveedor y SRI. ¿Quién termina recibiendo ese dinero?',stamp:'Es del SRI'},
+ {text:'Factura: base $1.000 más IVA $150. El comprador solo retiene $50 de renta.',prompt:'¿Cuánto le paga al proveedor?',
+  opts:['$1.100','$1.150','$1.000','$1.200'],
+  why:'La factura sigue siendo de $1.150. Se paga ese total menos lo retenido: $1.150 − $50 = $1.100. Los $50 van al SRI.',hint:'Al total de la factura réstale lo que retienes.',stamp:'$1.100'},
+ {text:'Piensa en los documentos que viajan junto con el pago.',prompt:'¿Qué entrega el comprador al proveedor para respaldar la retención?',
+  opts:['Un comprobante de retención','Una nota de crédito','Un recibo de caja','Una factura nueva'],
+  why:'El comprobante de retención le sirve al proveedor para demostrar que ya adelantó impuestos.',hint:'Es el papel que prueba que se retuvo.',stamp:'Comprobante'},
+ {text:'Piensa en quién tiene la obligación de declarar.',prompt:'¿Quién declara y entrega la retención al SRI?',
+  opts:['El comprador que retuvo','El proveedor retenido','El banco del proveedor','El consumidor final'],
+  why:'Quien retiene es responsable de declarar y entregar lo retenido.',hint:'Quien guarda el dinero ajeno es quien debe entregarlo.',stamp:'El comprador'},
+ {text:'Un proveedor recibe un pago menor al total porque le retuvieron renta e IVA.',prompt:'Para ese proveedor, lo que le retuvieron es...',
+  opts:['Un anticipo de impuestos a su favor','Un gasto más del negocio','Una multa del SRI','Un descuento comercial del comprador'],
+  why:'Es un adelanto de sus propios impuestos: crédito tributario, un activo que luego descuenta.',hint:'El valor no se pierde: se usa después.',stamp:'Anticipo'}
+];
+function genQuien(){
+ var A=pick(IVA_SC,3).map(function(s){
+  var c=compute(s),ans=s.b==='final'?'none':(c.irP>0&&c.ivP>0?'both':(c.irP>0?'ir':'none'));
+  var why=ans==='both'?'Retiene renta (Tabla 2) y también IVA (Tabla 1): '+whyIVA(s):ans==='ir'?'Retiene solo renta. Por IVA no: '+whyIVA(s):s.b==='final'?whyIVA(s):'Negocio popular RIMPE: renta 0% y sin IVA, así que no hay nada que retener.';
+  return {kind:'choice',layout:'list',sc:s,prompt:'¿Qué retiene el comprador en esta factura? Consulta las tablas del cajón.',
+   options:[{v:'both',label:'Retiene renta e IVA'},{v:'ir',label:'Retiene solo renta'},{v:'none',label:'No retiene nada'}],ans:ans,why:why,
+   hint:'Primero, ¿el comprador es agente de retención? Después mira la Tabla 2 (renta) y la Tabla 1 (IVA).',stamp:ans==='both'?'Renta e IVA':ans==='ir'?'Solo renta':'Nada'};});
+ var B=pick(CONCEPTOS,3).map(function(k){
+  var o=k.opts.map(function(t,i){return {v:String(i),label:t};});
+  return {kind:'choice',layout:'list',label:'Situación',text:k.text,prompt:k.prompt,options:pick(o),ans:'0',why:k.why,hint:k.hint,stamp:k.stamp};});
+ return [A[0],B[0],A[1],B[1],A[2],B[2]];
+}
+/* Sala 2: comprobante de retención */
+function genCalc(){return pick(CALC_SC,4).map(function(s){var c=compute(s);return {kind:'calc',sc:s,
+ prompt:'Eres el contador de '+s.bn+'. Con las tablas del cajón, arma el comprobante: cuánto retienes y cuánto pagas realmente.',
+ fields:[{k:'ir',label:'Retención de renta',ans:c.ir},{k:'ivr',label:'Retención de IVA',ans:c.ivr},{k:'neto',label:'Neto a pagar al proveedor',ans:c.neto}],
+ why:'Renta = '+money(c.base)+' × '+c.irP+'% = '+money(c.ir)+'. IVA retenido = '+money(c.iva)+' × '+c.ivP+'% = '+money(c.ivr)+'. Neto = '+money(c.total)+' − '+money(c.ir)+' − '+money(c.ivr)+' = '+money(c.neto)+'.',
+ hint:hintIR(s)+' '+hintIVA(s),stamp:'Neto '+money(c.neto)};});}
+/* Salas 3 y 5: asientos */
+function genAsiento(kind){
+ var buy=kind==='buy',pool=buy?CALC_SC:CALC_SC.filter(function(s){return s.acct;});
+ return pick(pool,3).map(function(s){return {kind:'asiento',sc:s,
+  role:buy?'Eres el contador de '+s.bn+' (compradora)':'Eres el contador de '+s.s.n+' (vendedora)',
+  prompt:(buy?'Registra esta compra. ':'Registra esta venta. ')+'Elige la cuenta y el lado, Debe o Haber, de cada valor. '+(buy?(s.pay==='banco'?'Se pagó por transferencia bancaria.':'Se compró a crédito, a 30 días.'):(s.pay==='banco'?'El cliente transfirió el neto.':'El cliente pagará a 30 días.')),
+  rows:buy?buyRows(s):sellRows(s),accs:accList(kind,s),
+  why:buy?'La compra y el IVA van al Debe, y el IVA es crédito tributario. Las retenciones van al Haber porque son una deuda con el SRI. Al proveedor solo se le paga el neto.':'Lo que cobras y las retenciones que te hicieron van al Debe: las retenciones son un crédito tributario, un activo. La venta y el IVA cobrado van al Haber.',
+  hint:buy?'El Debe y el Haber suman lo mismo. Lo que retienes no es tuyo: es una deuda con el SRI.':'Cobras menos que el total, pero la diferencia no se pierde: es un anticipo de impuestos a tu favor.',
+  stamp:'Cuadra'};});
+}
+function genCompra(){return genAsiento('buy');}
+function genVenta(){return genAsiento('sell');}
+/* Sala 4: mito o realidad */
+function genMito(){return pick(MITOS,6).map(function(m){return {kind:'choice',layout:'tf',text:m.t,label:'Frase',
+ prompt:'¿Mito o realidad?',options:[{v:'true',label:'Realidad'},{v:'false',label:'Mito'}],ans:String(m.v),why:m.why,hint:'Sigue el dinero: ¿quién lo guarda, quién lo recupera y en qué cuenta queda?',stamp:m.v?'Realidad':'Mito'};});}
+/* Sala 6: cierre del mes */
+function cierreIVA(){
+ var iv=pick([900,1200,1500,1800],1)[0],cr=pick([150,225,300,450],1)[0],rt=pick([100,150,200,300],1)[0],ans=r2(iv-cr-rt);
+ return {kind:'choice',layout:'list',label:'Cierre del mes',text:'Liquidación del IVA',lines:[['IVA cobrado en ventas',iv],['Crédito tributario por compras',cr],['Retenciones de IVA que te hicieron',rt]],
+  prompt:'¿Cuánto IVA debes pagar al SRI?',options:opts([iv,iv-cr,iv-rt,iv+cr,r2(iv-cr+rt)],ans),ans:cents(ans),
+  why:'IVA a pagar = IVA cobrado − crédito tributario − retenciones de IVA recibidas = '+money(iv)+' − '+money(cr)+' − '+money(rt)+' = '+money(ans)+'.',
+  hint:'El IVA que cobraste se compensa con el IVA que pagaste en compras y con lo que tus clientes ya retuvieron.',stamp:money(ans)};
+}
+function cierreRet(){
+ var sc3=pick(CALC_SC,3),cs=sc3.map(compute),ir=r2(cs[0].ir+cs[1].ir+cs[2].ir),iv=r2(cs[0].ivr+cs[1].ivr+cs[2].ivr),ans=r2(ir+iv);
+ return {kind:'choice',layout:'list',label:'Cierre del mes',text:'Retenciones que hiciste a tres proveedores',
+  lines:sc3.map(function(s,i){return [s.s.n,'renta '+money(cs[i].ir)+' · IVA '+money(cs[i].ivr)];}),
+  prompt:'¿Cuánto debes entregar al SRI en total por estas retenciones?',options:opts([ir,iv,ans,r2(ans+cs[0].ir),r2(ir*2)],ans),ans:cents(ans),
+  why:'Renta '+money(ir)+' más IVA '+money(iv)+' = '+money(ans)+'. Ese total es una deuda en retenciones por pagar hasta que se entrega.',
+  hint:'Suma las retenciones de renta y las de IVA de los tres proveedores.',stamp:money(ans)};
+}
+function cierrePago(){
+ var x=pick([120,184,270,454],1)[0];
+ return {kind:'choice',layout:'list',label:'Cierre del mes',text:'Declaraste y pagaste al SRI '+money(x)+' de retenciones por pagar.',prompt:'¿Cómo se registra ese pago?',
+  options:pick([{v:'ok',label:'Debe: Retenciones por pagar (SRI) · Haber: Bancos'},{v:'a',label:'Debe: Gasto por retenciones · Haber: Bancos'},{v:'b',label:'Debe: Bancos · Haber: Retenciones por pagar (SRI)'},{v:'c',label:'Debe: Proveedores · Haber: Bancos'}]),
+  ans:'ok',why:'Pagar al SRI cancela la deuda: baja el pasivo (Debe en retenciones por pagar) y sale dinero de Bancos (Haber). No hay gasto: ese dinero nunca fue tuyo.',
+  hint:'La deuda con el SRI se cancela. ¿En qué lado se disminuye un pasivo?',stamp:'Pago al SRI'};
+}
+function genCierre(){return [cierreRet(),cierreIVA(),cierrePago(),cierreRet(),cierreIVA(),cierrePago()];}
+/* Sala 7: auditoría */
+var AUD={e1:'La retención de IVA se calculó sobre la base en vez de sobre el valor del IVA.',e2:'El IVA de la compra se cargó al gasto en vez de a crédito tributario.',e4:'Se pagó al proveedor el total de la factura sin descontar las retenciones.',e6:'Las retenciones recibidas se registraron como gasto en vez de crédito tributario (activo).'};
+var AUD_FAKE=['El asiento no cuadra: el Debe es mayor que el Haber.','La base imponible debió incluir el IVA.'];
+function genAudit(){
+ var buy=CALC_SC,sell=CALC_SC.filter(function(s){return s.acct;});
+ var elig={e1:buy.filter(function(s){return compute(s).ivr>0;}),e2:buy,e4:buy,e6:sell.filter(function(s){var c=compute(s);return c.ir+c.ivr>0;})};
+ var modes=pick(['e1','e2','e4','e6']).concat(pick(['e1','e2','e4','e6'],2));
+ return modes.map(function(m){
+  var s=pick(elig[m],1)[0],c=compute(s),isBuy=m!=='e6',rows=isBuy?buyRows(s,m):sellRows(s,m);
+  var others=Object.keys(AUD).filter(function(k){return k!==m;}).map(function(k){return AUD[k];}).concat(AUD_FAKE);
+  var list=pick([AUD[m]].concat(pick(others,3))),ans=String(list.indexOf(AUD[m]));
+  var why={e1:'La retención de IVA es '+c.ivP+'% del valor del IVA ('+money(c.iva)+') = '+money(c.ivr)+', no '+c.ivP+'% de la base ('+money(c.base)+').',
+   e2:'El IVA pagado en una compra no es gasto: va al Debe como crédito tributario y luego se compensa con el IVA cobrado.',
+   e4:'Al proveedor se le paga el neto, el total menos las retenciones ('+money(c.neto)+'). La diferencia queda como deuda con el SRI en retenciones por pagar.',
+   e6:'Las retenciones que te hacen los clientes son un anticipo de impuestos a tu favor: crédito tributario, un activo. No son gasto.'}[m];
+  return {kind:'choice',layout:'list',entry:{rows:rows},role:'Eres el auditor de la inspección',
+   prompt:'Un pasante registró '+(isBuy?'esta compra de '+s.bn:'esta venta de '+s.s.n)+'. La factura tiene base '+money(c.base)+', IVA '+money(c.iva)+', retención de renta '+money(c.ir)+' y retención de IVA '+money(c.ivr)+'. El asiento tiene un error. ¿Cuál es?',
+   options:list.map(function(t,i){return {v:String(i),label:t};}),ans:ans,why:why,hint:'Revisa cada línea: ¿de dónde sale el valor y de qué lado debería ir?',stamp:'Error hallado'};});
+}
+var CLEAR=[
+ {t:'Servicio de transporte privado de pasajeros o de carga',p:1,c:'310'},
+ {t:'Compras a un emprendedor RIMPE (otras retenciones del 1%)',p:1,c:'343'},
+ {t:'Transferencia de bienes muebles: compra de mercadería o equipos',p:2,c:'312'},
+ {t:'Seguros y reaseguros (primas y cesiones)',p:2,c:'322'},
+ {t:'Cuotas de arrendamiento mercantil (leasing) de sociedades',p:2,c:'319'},
+ {t:'Servicio en el que predomina la mano de obra',p:3,c:'307'},
+ {t:'Publicidad en medios de comunicación y agencias',p:3,c:'309'},
+ {t:'Pago mediante liquidación de compra',p:3,c:'311'},
+ {t:'Servicios profesionales prestados por una sociedad',p:5,c:'303A'},
+ {t:'Honorarios de un profesional con título (persona natural)',p:10,c:'303'},
+ {t:'Servicio del intelecto no relacionado con el título',p:10,c:'304'},
+ {t:'Arrendamiento de bienes inmuebles',p:10,c:'320'},
+ {t:'Honorarios por servicios de docencia',p:10,c:'304E'},
+ {t:'Compra a un negocio popular RIMPE',p:0,c:'332'},
+ {t:'Compra de bienes inmuebles',p:0,c:'332B'},
+ {t:'Pagos con tarjeta de crédito',p:0,c:'332G'}
+];
+var WORD='SELLADO';
+var ROOMS={
+ 1:{scene:'La puerta del archivo se cerró detrás de ustedes y la linterna apenas alumbra. Para llegar a los libros hay que bajar por una escalera con rejas, y cada reja tiene un acertijo: ¿quién retiene, de quién es el dinero y a dónde va? En la pared, Don Aurelio escribió: «Primero entiendan el recorrido del dinero. Los porcentajes se consultan.»',obj:'Entiende quién retiene, de quién es el dinero y a dónde va.',key:'llave de hierro',
+  ok:'La última reja cede con un chirrido. Entre el óxido brilla una llave de hierro con una letra grabada.',fail:'Una reja se cierra de golpe y la linterna se apaga. Suben a tientas al pasillo para recuperar el aliento.',
+  leads:['Un tramo más de escalera, otra reja:','Un acertijo pintado en la pared:','Una tarjeta atada al candado dice:']},
+ 2:{scene:'Sobre el escritorio hay facturas listas para entregarse a los proveedores y un sello vacío que dice «Comprobante de retención». Don Aurelio dejó las tablas abiertas en el primer cajón, con una nota: «Las tablas se consultan. Lo que importa es llegar a lo que retengo y a lo que de verdad pago.»',obj:'Arma el comprobante: cuánto retienes y cuánto pagas.',key:'llave de bronce',
+  ok:'El cajón se desliza solo. Dentro, sobre un pañuelo, hay una llave de bronce con una letra grabada.',fail:'La lámpara chisporrotea y se apaga. Los comprobantes quedan sin sellar y hay que volver a empezar.',
+  leads:['Una factura espera su comprobante de retención:','Don Aurelio dejó esta otra para sellar:','En la bandeja de salida queda una más:']},
+ 3:{scene:'Un archivador guarda las compras del mes. Cada gaveta se abre cuando el asiento está bien armado: qué cuenta se mueve y de qué lado. Una nota advierte: «Si el asiento no cuadra, algo del recorrido del dinero está mal contado.»',obj:'Arma el asiento de cada compra.',key:'llave de plata',
+  ok:'La última gaveta corre sobre sus rieles y deja ver una llave de plata con una letra grabada.',fail:'El archivador se atasca con un golpe seco y la linterna parpadea. Mejor salir y repasar el recorrido.',
+  leads:['Esta gaveta guarda una compra sin registrar:','Detrás de una carpeta, otra compra pendiente:','Una factura clavada con alfiler en la última gaveta:']},
+ 4:{scene:'En un pizarrón, Don Aurelio escribió con tiza frases sobre cómo funcionan las retenciones en los libros. Debajo dejó una advertencia: «No todo lo escrito aquí es verdad. Distingan el mito de la realidad.»',obj:'Decide si cada frase es mito o realidad.',key:'llave de cobre',
+  ok:'El pizarrón gira sobre un eje oculto y descubre una llave de cobre con una letra grabada.',fail:'La tiza se quiebra en sus manos. Alguien borró justo la frase equivocada.',
+  leads:['Con tiza blanca, en una esquina del pizarrón:','Debajo de un dibujo borroso, se lee:','Subrayada dos veces, dice:']},
+ 5:{scene:'Una caja fuerte guarda las ventas del mes. Aquí la historia se invierte: ustedes son los vendedores y son los clientes quienes retienen. Un papel dice: «Cuando te retienen, cobras menos hoy, pero ese valor no se pierde.»',obj:'Arma el asiento de cada venta cuando te retienen.',key:'llave de oro',
+  ok:'La caja fuerte suelta un clic profundo. En el fondo reposa una llave de oro con una letra grabada.',fail:'La caja emite un pitido largo y se bloquea. Hay que esperar a que se enfríe el mecanismo.',
+  leads:['La caja pide el asiento de esta venta:','Don Aurelio guardó esta factura de venta:','Un sobre sellado trae otra venta:']},
+ 6:{scene:'En el libro mayor se acumulan los saldos del mes. Llegó el cierre: hay que saber cuánto IVA se paga al SRI, cuánto se entrega por retenciones y cómo se registra ese pago. La tinta todavía está húmeda.',obj:'Cierra el mes: IVA a pagar y pago de retenciones al SRI.',key:'llave de marfil',
+  ok:'Las páginas pasan solas hasta el final. Entre ellas aparece una llave de marfil con una letra grabada.',fail:'La tinta se derrama sobre la página y el saldo queda ilegible. Hay que volver a empezar.',
+  leads:['Una página del mayor, con la tinta fresca:','En el margen, Don Aurelio anotó estas cifras:','Un saldo sin explicar:']},
+ 7:{scene:'La última sala es la de la inspección. Un monitor muestra asientos hechos por un pasante y cada uno esconde un error. La puerta de salida solo se abre si los encuentran. En la pared, el reloj marca casi las siete de la mañana.',obj:'Encuentra el error de cada asiento.',key:'llave maestra',
+  ok:'El monitor se apaga con un pitido verde y de debajo de la mesa cae la llave maestra, con la última letra grabada.',fail:'El monitor se congela y el reloj sigue corriendo. Respiren y vuelvan a intentarlo.',
+  leads:['El monitor parpadea con este asiento:','Un asiento impreso del pasante:','Una hoja pegada con cinta en la puerta:']}
+};
+var LEVELS=[
+ {id:1,name:'La escalera del sótano',goal:'Quién retiene, de quién es el dinero y a dónde va.',n:6,gen:genQuien},
+ {id:2,name:'El escritorio de Don Aurelio',goal:'Comprobante de retención y neto a pagar.',n:4,gen:genCalc},
+ {id:3,name:'El archivador de compras',goal:'Asiento de una compra con retenciones.',n:3,gen:genCompra},
+ {id:4,name:'El pizarrón de la verdad',goal:'Mito o realidad sobre las retenciones.',n:6,gen:genMito},
+ {id:5,name:'La caja fuerte de ventas',goal:'Asiento de una venta cuando te retienen.',n:3,gen:genVenta},
+ {id:6,name:'El libro mayor',goal:'Cierre: IVA a pagar y pago al SRI.',n:6,gen:genCierre},
+ {id:7,name:'La sala de auditoría',goal:'Encuentra el error en el asiento.',n:6,gen:genAudit}
+];
+function ivaCell(b,t){
+ var s={t:t,f:'sociedad'};
+ if(b==='final'||b==='nosoc')return 'No retiene';
+ if(t==='popular')return 'No hay IVA';
+ if(t==='emprendedor')return 'Transferencia: no retiene. Efectivo: '+ivaPct(b,s,'bienes','efectivo')+'% bienes · '+ivaPct(b,s,'mano','efectivo')+'% servicios';
+ if(t==='especial'){var p=ivaPct(b,s,'bienes');if(!p)return 'No retiene';return p+'% bienes · '+ivaPct(b,s,'mano')+'% servicios';}
+ var x=ivaPct(b,s,'bienes')+'% bienes · '+ivaPct(b,s,'mano')+'% servicios';
+ if(t==='natural')x+=' · '+ivaPct(b,s,'profesional')+'% honorarios con título';
+ return x;
+}
+root.SF={IVA:IVA,r2:r2,fmt:fmt,money:money,pick:pick,BUYERS:BUYERS,SELLER_ROW:SELLER_ROW,irPct:irPct,ivaPct:ivaPct,compute:compute,sellerChip:sellerChip,ivaCell:ivaCell,
+ IVA_SC:IVA_SC,CALC_SC:CALC_SC,MITOS:MITOS,CLEAR:CLEAR,ACC:ACC,buyRows:buyRows,sellRows:sellRows,ROOMS:ROOMS,WORD:WORD,LEVELS:LEVELS};
+})(typeof window!=='undefined'?window:globalThis);
+</script>
+
+<script>
+(function(){
+var SF=window.SF,money=SF.money,ROOMS=SF.ROOMS,WORD=SF.WORD,N=SF.LEVELS.length;
+var app=document.getElementById('app'),HOME=app.innerHTML;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var G={};
+function lvl(id){return SF.LEVELS.filter(function(l){return l.id===id;})[0];}
+function total(p){var s=0;SF.LEVELS.forEach(function(l){var b=p.best[l.id]||0;s+=(G.lv&&G.lv.id===l.id)?Math.max(b,p.cur):b;});return s;}
+function keyCount(){var n=0;for(var k in G.res)if(G.res[k].stars>0)n++;return n;}
+function totalStars(){var n=0;for(var k in G.res)n+=G.res[k].stars;return n;}
+function maxStars(){return N*3;}
+function rankOf(st){var r=st/maxStars();return r>=.9?'Maestro del archivo':r>=.6?'Inspector de sellos':r>=.3?'Contador de guardia':'Pasante encerrado';}
+function stars(n){var h='';for(var i=0;i<3;i++)h+='<svg class="star'+(i<n?' on':'')+'" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>';return '<span class="stars" role="img" aria-label="'+n+' de 3 estrellas">'+h+'</span>';}
+function batts(n){var h='';for(var i=0;i<3;i++)h+='<svg class="batt'+(i<n?'':' off')+'" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-batt"/></svg>';return '<div class="hearts" role="img" aria-label="'+n+' pilas en la linterna">'+h+'</div>';}
+function slots(){return WORD.split('').map(function(ch,i){var r=G.res[i+1],on=r&&r.stars>0;return '<span class="slot'+(on?' on':'')+'">'+(on?ch:'?')+'</span>';}).join('');}
+function bar(){
+ var ps=G.players.map(function(p,i){var on=G.mode==='team'&&G.lv&&i===G.turn;
+  return '<div class="pl'+(on?' on':'')+'"><span>'+esc(p.name)+'</span><b>'+total(p)+'</b>'+(p.streak>=2?'<i>x'+p.streak+'</i>':'')+'</div>';}).join('');
+ return '<header class="bar"><button class="logo" data-act="map" aria-label="Volver al pasillo">El archivo</button><div class="pls">'+ps+'</div></header>';
+}
+function view(html){app.innerHTML=bar()+'<div class="wrap scr">'+html+'</div>';window.scrollTo(0,0);}
+
+function irTable(){
+ var rows=['popular','emprendedor','natural','sociedad','especial'].map(function(t){
+  var cell=function(c){
+   if(t==='especial'&&c==='profesional')return SF.irPct('agente',{t:'especial',f:'natural'},c)+'% persona natural · '+SF.irPct('agente',{t:'especial',f:'sociedad'},c)+'% sociedad';
+   if(t==='sociedad'&&c==='profesional')return SF.irPct('agente',{t:t,f:'sociedad'},c)+'% (servicio profesional con título)';
+   return SF.irPct('agente',{t:t,f:'sociedad'},c)+'%';};
+  var otros={popular:'0% (con comprobante preimpreso)',emprendedor:'1%',natural:'Arriendo de inmuebles: 10%',sociedad:'Publicidad: 3%',especial:'Igual que su naturaleza'}[t];
+  return '<tr><th scope="row">'+SF.SELLER_ROW[t]+'</th><td>'+cell('bienes')+'</td><td>'+cell('mano')+'</td><td>'+cell('profesional')+'</td><td>'+otros+'</td></tr>';}).join('');
+ return '<div class="tw"><table class="t"><thead><tr><th>Vendedor ↓ Qué vende →</th><th>Bienes</th><th>Servicios con mano de obra</th><th>Servicios del intelecto u honorarios</th><th>Otros</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="note">Se aplica sobre el valor antes de IVA. Si una factura mezcla conceptos sin separarlos, se usa el porcentaje más alto.</p>';
+}
+function ivaTable(){
+ var ss=['popular','emprendedor','natural','sociedad','especial'];
+ var rows=['esp','agente','nosoc','final'].map(function(b){return '<tr><th scope="row">'+SF.BUYERS[b].row+'</th>'+ss.map(function(t){return '<td>'+SF.ivaCell(b,t)+'</td>';}).join('')+'</tr>';}).join('');
+ return '<div class="tw"><table class="t"><thead><tr><th>Comprador ↓ Vendedor →</th>'+ss.map(function(t){return '<th>'+SF.SELLER_ROW[t]+'</th>';}).join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div><p class="note">El porcentaje se aplica sobre el valor del IVA, no sobre la base. El sector público no entra en este juego.</p>';
+}
+function entryTable(rows){
+ var d=0,h=0;
+ var body=rows.map(function(r){if(r.side==='D')d+=r.amount;else h+=r.amount;
+  return '<tr><td'+(r.side==='H'?' class="ind"':'')+'>'+esc(r.acc)+'</td><td class="mono n">'+(r.side==='D'?money(r.amount):'')+'</td><td class="mono n">'+(r.side==='H'?money(r.amount):'')+'</td></tr>';}).join('');
+ return '<div class="tw"><table class="t je"><thead><tr><th>Cuenta</th><th>Debe</th><th>Haber</th></tr></thead><tbody>'+body+'<tr class="tt"><td>Sumas iguales</td><td class="mono n">'+money(SF.r2(d))+'</td><td class="mono n">'+money(SF.r2(h))+'</td></tr></tbody></table></div>';
+}
+function conceptTable(){
+ var rows=SF.CLEAR.slice().sort(function(a,b){return a.p-b.p;}).map(function(r){return '<tr><td>'+esc(r.t)+'</td><td>'+r.p+'%</td><td class="mono">'+r.c+'</td></tr>';}).join('');
+ return '<div class="tw"><table class="t"><thead><tr><th>Concepto de pago</th><th>Renta</th><th>Código</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="note">Hoja de porcentajes de renta vigente desde marzo de 2026.</p>';
+}
+function book(open){
+ return '<details class="ref"'+(open?' open':'')+'><summary>Abrir las tablas del cajón (sin costo)</summary><h3 class="bk">Renta: por vendedor y concepto</h3>'+irTable()+'<h3 class="bk">IVA: por comprador y vendedor</h3>'+ivaTable()+'<h3 class="bk">Renta: porcentaje por concepto</h3>'+conceptTable()+'</details>';
+}
+function renderBrief(){
+ var ex=SF.CALC_SC[0],c=SF.compute(ex);
+ view('<section class="night"><p class="type k">Nota de Don Aurelio</p><h2>Antes de bajar</h2><p class="type">Si lees esto, la puerta ya se cerró. Perdón. No necesitan memorizar porcentajes: están en las tablas del cajón, abiertas todo el juego. Lo que importa es entender por dónde viaja el dinero y cómo se escribe en los libros. Ese es el recorrido que nos van a pedir las siete habitaciones.</p><p class="type" style="margin:0">— A.</p></section>'+
+ '<h2 class="h2s">El recorrido del dinero</h2><div class="three">'+
+ '<div class="q3"><b class="n">1</b><div><h3>El comprador retiene</h3><p>Si es agente de retención, separa una parte del pago: renta sobre la base e IVA sobre el valor del IVA. Esa parte no es suya.</p></div></div>'+
+ '<div class="q3"><b class="n">2</b><div><h3>Paga el neto al proveedor</h3><p>Le paga el total de la factura menos las retenciones y le entrega un comprobante de retención.</p></div></div>'+
+ '<div class="q3"><b class="n">3</b><div><h3>Entrega lo retenido al SRI</h3><p>Mientras no lo entrega, es una deuda del comprador: un pasivo.</p></div></div>'+
+ '<div class="q3"><b class="n">4</b><div><h3>El proveedor lo recupera</h3><p>Lo que le retuvieron es un anticipo de impuestos a su favor: crédito tributario, un activo que luego descuenta.</p></div></div></div>'+
+ '<h2 class="h2s">Así se ve en los libros</h2><p class="sub">Una misma factura: base '+money(c.base)+' más IVA '+money(c.iva)+'. El comprador retiene renta '+money(c.ir)+' ('+c.irP+'%) e IVA '+money(c.ivr)+' ('+c.ivP+'%).</p>'+
+ '<h3 class="bk" style="margin-top:16px">Asiento del comprador</h3>'+entryTable(SF.buyRows(ex))+
+ '<h3 class="bk">Asiento del vendedor</h3>'+entryTable(SF.sellRows(ex))+
+ '<h2 class="h2s">Apuntes del cajón</h2>'+book(false)+
+ '<div class="row"><button class="btn" data-act="map">Bajar al pasillo</button></div>');
+}
+function renderMap(){
+ G.lv=null;
+ var doors=SF.LEVELS.map(function(l){var r=G.res[l.id],got=r&&r.stars>0;
+  return '<article class="lv"><div class="lv-n">'+l.id+'</div><div><h3>'+esc(l.name)+'</h3><p>'+esc(l.goal)+'</p><div class="lv-m">'+stars(r?r.stars:0)+'<span>'+(got?'Llave encontrada · '+r.pts+' pts':l.n+' cerraduras')+'</span></div></div><button class="btn" data-act="room" data-v="'+l.id+'">'+(got?'Volver a entrar':'Entrar')+'</button></article>';}).join('');
+ view('<section class="night"><p class="type k">El pasillo del archivo</p><h2>Siete puertas, una salida</h2><p class="type">Cada habitación esconde una llave con una letra. La puerta de salida se abre con la palabra completa. Pueden entrar en cualquier orden, pero conviene ir de la primera a la última.</p><div class="slots" aria-label="Letras encontradas">'+slots()+'</div><p class="type" style="margin-top:10px">Llaves: '+keyCount()+' de '+N+'</p></section>'+
+ '<div class="lvs">'+doors+'</div>'+
+ '<div class="row"><button class="btn ghost" data-act="brief">Releer la nota de Don Aurelio</button><button class="btn" data-act="final">Ir a la puerta de salida</button></div>');
+}
+function renderRoom(id){
+ var l=lvl(id),R=ROOMS[id];
+ view('<section class="night"><p class="type k">Habitación '+id+' de '+N+'</p><h2>'+esc(l.name)+'</h2><p class="type">'+esc(R.scene)+'</p><p class="type obj">Objetivo: '+esc(R.obj)+'</p><div class="row"><button class="btn" data-act="play" data-v="'+id+'">Entrar a la habitación</button><button class="btn ghost" data-act="map">Volver al pasillo</button>'+(id===1?'<button class="btn ghost" data-act="brief">Releer la nota</button>':'')+'</div></section>'+
+ '<p class="sub">Entran con 3 pilas en la linterna. Cada error apaga una; si se apagan las tres, vuelven al pasillo. La nota de Don Aurelio ayuda, pero esa cerradura vale menos puntos.</p>');
+}
+function invoice(sc,n){
+ var c=SF.compute(sc);
+ return '<div class="cardx inv" id="card"><div class="inv-h"><span>Factura</span><span class="mono">001-002-'+String(1000+n).padStart(9,'0')+'</span></div>'+
+ '<dl class="inv-r"><div><dt>Comprador</dt><dd>'+esc(sc.bn)+'<em class="chip">'+esc(SF.BUYERS[sc.b].chip)+'</em></dd></div>'+
+ '<div><dt>Vendedor</dt><dd>'+esc(sc.s.n)+'<em class="chip">'+esc(SF.sellerChip(sc.s))+'</em></dd></div>'+
+ '<div><dt>Concepto</dt><dd>'+esc(sc.desc)+'</dd></div>'+
+ (sc.s.t==='emprendedor'?'<div><dt>Pago</dt><dd>'+(sc.pago==='efectivo'?'En efectivo':'Por transferencia')+'</dd></div>':'')+'</dl>'+
+ '<div class="inv-t"><div><span>Base imponible</span><b class="mono">'+money(c.base)+'</b></div><div><span>IVA 15%</span><b class="mono">'+(c.iva?money(c.iva):'No aplica')+'</b></div><div class="tot"><span>Total de la factura</span><b class="mono">'+money(c.total)+'</b></div></div>'+stampHTML()+'</div>';
+}
+function stampHTML(){var q=G.qs[G.qi];if(!G.fb)return '';return '<div class="stamp '+(G.fb.ok?'ok':'bad')+'">'+esc(G.fb.ok?q.stamp:'Error')+'</div>';}
+function textCard(q){
+ var lines=q.lines?'<div class="ledger">'+q.lines.map(function(l){return '<div class="lg"><span>'+esc(l[0])+'</span><b class="mono">'+(typeof l[1]==='number'?money(l[1]):esc(l[1]))+'</b></div>';}).join('')+'</div>':'';
+ return '<div class="cardx" id="card"><div class="lab">'+esc(q.label)+'</div><div class="big">'+esc(q.text)+'</div>'+lines+stampHTML()+'</div>';
+}
+function entryCard(q){return '<div class="cardx" id="card"><div class="lab">Asiento del pasante</div>'+entryTable(q.entry.rows)+stampHTML()+'</div>';}
+function renderQ(){
+ var q=G.qs[G.qi],l=G.lv,cur=G.players[G.turn],done=!!G.fb;
+ var segs=G.qs.map(function(x,i){var c=i<G.qi?(x._ok?'ok':'bad'):(i===G.qi?(done?(G.fb.ok?'ok':'bad'):'cur'):'');return '<span class="seg '+c+'"></span>';}).join('');
+ var card=q.entry?entryCard(q):(q.sc?invoice(q.sc,G.qi+l.id*7):textCard(q));
+ var ctl='';
+ if(q.kind==='asiento'){
+  ctl='<div class="asi">'+q.rows.map(function(r,i){var st=done?(G.fb.hits[i]?' ok':' bad'):'',raw=done?G.fb.raw[i]:{acc:'',side:''};
+   var ao='<option value="">Elige la cuenta</option>'+q.accs.map(function(a){return '<option'+(raw.acc===a?' selected':'')+'>'+esc(a)+'</option>';}).join('');
+   var so='<option value="">Lado</option><option value="D"'+(raw.side==='D'?' selected':'')+'>Debe</option><option value="H"'+(raw.side==='H'?' selected':'')+'>Haber</option>';
+   return '<div class="arow'+st+'"><div class="al"><span>'+esc(r.label)+'</span><b class="mono">'+money(r.amount)+'</b></div><select id="a'+i+'" aria-label="Cuenta para '+esc(r.label)+'"'+(done?' disabled':'')+'>'+ao+'</select><select id="s'+i+'" aria-label="Lado para '+esc(r.label)+'"'+(done?' disabled':'')+'>'+so+'</select></div>';}).join('')+
+   (done?'':'<button class="btn" type="button" data-act="checkA">Cerrar el asiento</button>')+'</div>';
+ }else if(q.kind==='calc'){
+  ctl='<form class="calc" id="calc" novalidate>'+q.fields.map(function(f,i){var st=done?(G.fb.hits[i]?'ok':'bad'):'';return '<label for="f_'+f.k+'">'+esc(f.label)+'<input id="f_'+f.k+'" class="'+st+'" inputmode="decimal" autocomplete="off" placeholder="0,00" value="'+esc(done?G.fb.raw[i]:'')+'"'+(done?' disabled':'')+'></label>';}).join('')+
+  (done?'':'<button class="btn" type="button" data-act="check">Probar la combinación</button>')+'</form>';
+ }else{
+  ctl='<div class="opts '+q.layout+'">'+q.options.map(function(o){
+   var cls='opt'+(o.long?' long':'');
+   if(done){if(o.v===q.ans)cls+=' ok';else if(o.v===G.fb.chosen)cls+=' bad';else cls+=' dim';}
+   return '<button class="'+cls+'" data-act="choose" data-v="'+esc(o.v)+'"'+(done?' disabled':'')+'>'+esc(o.label)+'</button>';}).join('')+'</div>';
+ }
+ var fb='';
+ if(done){
+  var last=G.qi===G.qs.length-1||G.lives===0;
+  fb='<div class="fb '+(G.fb.ok?'ok':'bad')+'" id="fb" role="status"><h3>'+(G.fb.ok?'Clic. Cede el cerrojo.':'La linterna parpadea.')+'</h3><p class="pts">+'+G.fb.pts+' pts'+(G.mode==='team'?' para '+esc(cur.name):'')+'</p><p>'+esc(q.why)+'</p>'+(q.kind==='asiento'?'<p class="sol">Asiento correcto:</p>'+entryTable(q.rows):'')+'<div class="row"><button class="btn" data-act="next">'+(last?'Salir de la habitación':'Siguiente cerradura')+'</button></div></div>';
+ }else if(G.hinted){fb='<div class="hint type" role="note"><b>Nota al margen de Don Aurelio:</b> '+esc(q.hint)+'</div>';}
+ var hintBtn=(!done&&!G.hinted)?'<div class="row"><button class="btn ghost" data-act="hint">Leer la nota de Don Aurelio (vale menos)</button></div>':'';
+ view('<div class="hud">'+batts(G.lives)+'<div class="turn">'+esc(l.name)+' · cerradura '+(G.qi+1)+' de '+G.qs.length+(G.mode==='team'?' · Turno de <b>'+esc(cur.name)+'</b>':'')+'</div></div>'+
+ '<div class="prog">'+segs+'</div><p class="lead type">'+esc(q._lead)+'</p>'+(q.role?'<div class="role">'+esc(q.role)+'</div>':'')+card+'<p class="pr">'+esc(q.prompt)+'</p>'+ctl+hintBtn+fb+([1,2,3,5].indexOf(l.id)>-1?book(false):'')+
+ '<div class="row"><button class="btn ghost" data-act="map">Salir al pasillo</button></div>');
+ if(done){var f=document.getElementById('fb');if(f&&f.scrollIntoView)f.scrollIntoView({block:'nearest',behavior:'smooth'});}
+}
+function parseNum(s){s=String(s||'').replace(/[\s$]/g,'');if(!s)return null;if(s.indexOf(',')>-1)s=s.replace(/\./g,'').replace(',','.');var n=parseFloat(s);return isNaN(n)?null:n;}
+function answer(v){
+ if(G.fb)return;
+ var q=G.qs[G.qi],p=G.players[G.turn],ok,hits=null,raw=null,pts=0;
+ if(q.kind==='asiento'){
+  raw=q.rows.map(function(r,i){return {acc:document.getElementById('a'+i).value,side:document.getElementById('s'+i).value};});
+  hits=q.rows.map(function(r,i){return raw[i].acc===r.acc&&raw[i].side===r.side;});
+  var ha=hits.filter(Boolean).length;ok=ha===q.rows.length;
+  if(!ok)pts=Math.round(50*ha/q.rows.length);
+ }else if(q.kind==='calc'){
+  raw=q.fields.map(function(f){return document.getElementById('f_'+f.k).value;});
+  hits=q.fields.map(function(f,i){var n=parseNum(raw[i]);return n!==null&&Math.abs(n-f.ans)<0.006;});
+  var h=hits.filter(Boolean).length;ok=h===q.fields.length;
+  if(!ok)pts=Math.round(50*h/q.fields.length);
+ }else ok=(v===q.ans);
+ if(ok){pts=G.hinted?60:100+Math.min(p.streak,5)*10;p.streak++;G.right++;}
+ else{p.streak=0;G.wrong++;G.lives--;}
+ p.cur+=pts;q._ok=ok;
+ G.fb={ok:ok,pts:pts,chosen:v,hits:hits,raw:raw};
+ renderQ();
+}
+function startLevel(id){
+ G.lv=lvl(id);
+ G.qs=G.lv.gen();G.qi=0;G.lives=3;G.wrong=0;G.right=0;G.fb=null;G.hinted=false;
+ G.qs.forEach(function(q){q._lead=SF.pick(ROOMS[id].leads,1)[0];});
+ G.players.forEach(function(p){p.cur=0;p.streak=0;});
+ renderQ();
+}
+function nextQ(){
+ if(G.lives===0||G.qi===G.qs.length-1)return endLevel();
+ G.qi++;G.fb=null;G.hinted=false;
+ if(G.mode==='team')G.turn=(G.turn+1)%G.players.length;
+ renderQ();
+}
+function endLevel(){
+ var l=G.lv,R=ROOMS[l.id],prev=G.res[l.id],st=G.lives,sum=0;
+ G.players.forEach(function(p){p.best[l.id]=Math.max(p.best[l.id]||0,p.cur);sum+=p.cur;});
+ G.res[l.id]={stars:Math.max(prev?prev.stars:0,st),pts:Math.max(prev?prev.pts:0,sum)};
+ G.last={stars:st,fail:G.lives===0,right:G.right,n:G.qs.length,id:l.id};
+ G.lv=null;
+ var L=G.last,letter=WORD.charAt(l.id-1);
+ var msg=L.fail?R.fail:R.ok;
+ var tag=L.fail?'':(L.stars===3?'Sin un solo error.':L.stars===2?'Solo una pila apagada.':'Salieron con la última pila.');
+ var lb=G.players.slice().sort(function(a,b){return b.cur-a.cur;}).map(function(p){return '<div><span>'+esc(p.name)+'</span><span class="mono">'+p.cur+' pts</span></div>';}).join('');
+ var next=SF.LEVELS.filter(function(x){return x.id===l.id+1;})[0];
+ var nextBtn=L.fail?'':(next?'<button class="btn" data-act="room" data-v="'+next.id+'">Siguiente: '+esc(next.name)+'</button>':'<button class="btn" data-act="final">Ir a la puerta de salida</button>');
+ view('<section class="night endx"><p class="type k">'+esc(l.name)+'</p><h2>'+(L.fail?'La linterna se apagó':'Habitación superada')+'</h2><p class="type">'+esc(msg)+'</p>'+
+ (L.fail?'':'<div class="keyfound"><span class="slot on big">'+letter+'</span><span class="type">Encontraron la '+esc(R.key)+' con la letra «'+letter+'».</span></div>')+
+ stars(L.stars)+'<p class="type">'+L.right+' de '+L.n+' cerraduras abiertas. '+tag+'</p><div class="lb">'+lb+'</div>'+
+ '<div class="row center">'+nextBtn+'<button class="btn ghost" data-act="room" data-v="'+l.id+'">Repetir habitación</button><button class="btn ghost" data-act="map">Pasillo</button>'+(L.fail?'<button class="btn ghost" data-act="brief">Releer la nota</button>':'')+'</div></section>');
+}
+function names(){return G.players.map(function(p){return p.name;}).join(' y ');}
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h;}
+function certData(){
+ var st=totalStars(),keys=keyCount(),pts=G.players.reduce(function(a,p){return a+total(p);},0);
+ var when;try{when=new Date().toLocaleString('es-EC',{dateStyle:'medium',timeStyle:'short'});}catch(e){when=new Date().toLocaleString();}
+ var mins=Math.max(1,Math.round((Date.now()-G.t0)/60000));
+ var code='AD-'+('000000'+hash(names()+'|'+pts+'|'+st+'|'+keys+'|'+when).toString(36).toUpperCase()).slice(-6);
+ return {st:st,keys:keys,pts:pts,when:when,mins:mins,code:code,rank:rankOf(st)};
+}
+function resultText(c){
+ var who=G.mode==='solo'?G.players[0].name:G.players.slice().sort(function(a,b){return total(b)-total(a);}).map(function(p){return p.name+' '+total(p)+' pts';}).join(' | ');
+ return 'El archivo de Don Aurelio · '+who+' · '+c.keys+'/'+N+' llaves · '+c.st+'/'+maxStars()+' estrellas · '+c.rank+' · '+c.mins+' min · código '+c.code;
+}
+function renderFinal(){
+ G.lv=null;
+ var c=certData(),all=c.keys===N,miss=N-c.keys;
+ var story=all?'Las siete llaves giran una tras otra y la puerta se abre con un golpe seco. Son las 7:52. Cuando la Inspectora Vega entra al archivo, cada factura lleva su sello y cada retención está en su lugar. Don Aurelio, desde algún lado, sonríe.':
+  'La puerta sigue cerrada: faltan '+miss+(miss===1?' llave':' llaves')+'. Vuelvan al pasillo y entren a las habitaciones que quedaron pendientes. Cuando tengan todas las letras, la salida se abrirá.';
+ var rows=G.players.slice().sort(function(a,b){return total(b)-total(a);}).map(function(p){return '<div><span>'+esc(p.name)+'</span><b class="mono">'+total(p)+' pts</b></div>';}).join('');
+ view('<section class="night endx"><p class="type k">La puerta de salida</p><h2>'+(all?'La puerta se abrió':'Aún cerrada')+'</h2><div class="slots center" aria-label="Palabra de la puerta">'+slots()+'</div><p class="type" style="margin-top:14px">'+esc(story)+'</p></section>'+
+ '<div class="deliver"><b>Entrega:</b> toma una captura de pantalla de la tarjeta de abajo, completa, y súbela a la plataforma.</div>'+
+ '<section class="cert" id="cert"><div class="cert-h"><h2>Certificado de escape</h2><span class="mono">'+esc(c.code)+'</span></div><p class="sub" style="margin:0 0 12px">El archivo de Don Aurelio · Escape room contable</p>'+
+ '<dl class="cert-r"><div><dt>'+(G.mode==='team'?'Equipos':'Investigador/a')+'</dt><dd>'+esc(names())+'</dd></div>'+
+ '<div><dt>Llaves</dt><dd>'+c.keys+' de '+N+'</dd></div>'+
+ '<div><dt>Estrellas</dt><dd>'+c.st+' de '+maxStars()+'</dd></div>'+
+ '<div><dt>Puntos</dt><dd class="mono">'+(G.mode==='team'?'':c.pts)+'</dd></div>'+
+ '<div><dt>Rango</dt><dd>'+esc(c.rank)+'</dd></div>'+
+ '<div><dt>Tiempo</dt><dd>'+c.mins+' min</dd></div>'+
+ '<div><dt>Fecha</dt><dd>'+esc(c.when)+'</dd></div></dl>'+
+ (G.mode==='team'?'<div class="lb inl">'+rows+'</div>':'')+
+ '<div class="slots cs" aria-hidden="true">'+slots()+'</div><div class="stamp '+(all?'ok':'bad')+'">'+(all?'Sellado':'Pendiente')+'</div></section>'+
+ '<textarea class="copybox" id="copybox" rows="3" readonly aria-label="Resultado para copiar">'+esc(resultText(c))+'</textarea><p class="small" id="copymsg" style="margin-top:6px"></p>'+
+ '<div class="row"><button class="btn" data-act="copy">Copiar resultado como texto</button><button class="btn ghost" data-act="map">Volver al pasillo</button><button class="btn ghost" data-act="home">Empezar de nuevo</button></div>');
+}
+function start(){
+ var form=document.getElementById('setup'),mode=form.getAttribute('data-mode'),msg=document.getElementById('msg'),nm=[];
+ if(mode==='solo'){nm=[(document.getElementById('n0').value.trim()||'Investigador/a')];}
+ else{['t1','t2','t3','t4'].forEach(function(id){var v=document.getElementById(id).value.trim();if(v)nm.push(v);});
+  if(nm.length<2){msg.textContent='Escribe al menos dos nombres de equipo.';return;}}
+ G={mode:mode,players:nm.map(function(n){return {name:n,best:{},cur:0,streak:0};}),turn:0,res:{},lv:null,qs:[],qi:0,lives:3,wrong:0,right:0,fb:null,hinted:false,last:null,t0:Date.now()};
+ renderBrief();
+}
+document.addEventListener('submit',function(e){if(e.target.id==='setup'){e.preventDefault();start();}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.closest&&e.target.closest('#calc')){e.preventDefault();answer();}});
+document.addEventListener('click',function(e){
+ var t=e.target.closest('[data-act]');if(!t)return;
+ var a=t.getAttribute('data-act'),v=t.getAttribute('data-v');
+ if(a==='mode'){document.getElementById('setup').setAttribute('data-mode',v);document.getElementById('msg').textContent='';}
+ else if(a==='brief')renderBrief();
+ else if(a==='map')renderMap();
+ else if(a==='room')renderRoom(parseInt(v,10));
+ else if(a==='play')startLevel(parseInt(v,10));
+ else if(a==='choose')answer(v);
+ else if(a==='check'||a==='checkA')answer();
+ else if(a==='hint'){G.hinted=true;renderQ();}
+ else if(a==='next')nextQ();
+ else if(a==='final')renderFinal();
+ else if(a==='home'){app.innerHTML=HOME;window.scrollTo(0,0);}
+ else if(a==='copy'){
+  var box=document.getElementById('copybox'),m=document.getElementById('copymsg');
+  try{navigator.clipboard.writeText(box.value).then(function(){m.textContent='Copiado como texto. La entrega sigue siendo la captura de la tarjeta.';},function(){box.select();m.textContent='Selecciona el texto y cópialo.';});}
+  catch(err){box.select();m.textContent='Selecciona el texto y cópialo.';}
+ }
+});
+})();
+</script>
+<noscript>Este juego necesita JavaScript.</noscript>
+</body>
+</html>
